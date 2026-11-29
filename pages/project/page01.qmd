@@ -62,7 +62,7 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-trend.png){width=90% fig-alt="Line chart of NFL fourth down go-for-it rate by season from 2010 to 2024."}
 
-This graph shows how the percentage of fourth downs on which NFL teams attempt to gain a first down has changed from 2010 to 2024. It allows us to see whether teams have become more willing to take risks rather than punt or attempt a field goal.
+the rate held near 12% from 2010 through 2017, then climbed to about 20% by 2021 and stayed there. The change started in 2018.
 
 ```{r plot-by-half}
 #| echo: false
@@ -97,7 +97,7 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-by-half.png){width=90% fig-alt="Line chart comparing first half and second half fourth down go-for-it rates by season."}
 
-This graph compares fourth-down go-for-it rates during the first and second halves of NFL games from 2010 to 2024. By separating the data by half, we can examine whether teams approach fourth-down decisions differently depending on when they occur during a game and whether these patterns have changed over time.
+first-half rate went from about 7% to 14.8%, more than doubling. Second half went from 17.6% to 25.8%, up roughly half. So the biggest relative change came when games were still close and early, not in late game desperation.
 
 ```{r plot-by-distance}
 #| echo: false
@@ -136,8 +136,8 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-by-distance.png){width=90% fig-alt="Line chart of fourth down go-for-it rate by season, split by yards to go."}
 
-This graph compares fourth-down go-for-it rates based on the number of yards needed for a first down. The categories are 1-2 yards, 3-5 yards, 6-10 yards, and 11 or more yards. Teams appear much more likely to attempt a fourth-down conversion when fewer yards are needed, suggesting that distance plays an important role in their decision-making.
+1-2 yards went from about 35% to 60%. The 3-5 yard band roughly doubled. Anything over 6 yards barely moved in fifteen years. This overall shows risk tolerance for going for it on 4th down gets higher as yards till first down decrease.
 
 ## Conclusion
 
-Overall, this analysis explores how NFL fourth-down strategies have evolved between 2010 and 2024. By looking at overall trends, differences between halves, and yards needed for a first down, we can better understand the factors influencing coaches' decisions. The results suggest that distance is an important factor in fourth-down decision-making, while the historical comparisons help reveal how teams' willingness to take risks has developed over time.
+Overall this analysis explores how NFL fourth-down strategies have evolved between 2010 and 2024. By looking at overall trends, differences between halves, and yards needed for a first down, we can  understand some reasons as to why coaches make decisions. The results suggest that distance is an important factor in fourth-down decision-making, historically there has a been a rise in tolerance for risky plays.
