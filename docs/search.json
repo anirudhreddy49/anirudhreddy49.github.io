@@ -2,23 +2,23 @@
   {
     "objectID": "pages/project/page01.html",
     "href": "pages/project/page01.html",
-    "title": "This is the pages/project/page01.qmd title",
+    "title": "Fourth Down Aggression in the NFL",
     "section": "",
-    "text": "This is a Quarto website. This is a file for a decidated page for your website. This file is only needed if you do not build your website as a single page in pages/index.qmd"
+    "text": "This project examines how NFL teams’ fourth-down decision-making changed from 2010 to 2024. Specifically, I investigate whether teams have become more aggressive about going for it on fourth down and how these trends differ by half and yards needed for a first down. Understanding these patterns helps show how NFL coaching strategies have evolved over time.\n\nthe rate held near 12% from 2010 through 2017, then climbed to about 20% by 2021 and stayed there. The change started in 2018.\n\nfirst-half rate went from about 7% to 14.8%, more than doubling. Second half went from 17.6% to 25.8%, up roughly half. So the biggest relative change came when games were still close and early, not in late game desperation.\n\n1-2 yards went from about 35% to 60%. The 3-5 yard band roughly doubled. Anything over 6 yards barely moved in fifteen years. This overall shows risk tolerance for going for it on 4th down gets higher as yards till first down decrease."
   },
   {
-    "objectID": "pages/project/page01.html#this-is-a-header",
-    "href": "pages/project/page01.html#this-is-a-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nalong with full URL links https://quarto.org/docs/websites or labelled Claremont McKenna College links.\n\n\nAnd a code block"
+    "objectID": "pages/project/page01.html#introduction",
+    "href": "pages/project/page01.html#introduction",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "",
+    "text": "This project examines how NFL teams’ fourth-down decision-making changed from 2010 to 2024. Specifically, I investigate whether teams have become more aggressive about going for it on fourth down and how these trends differ by half and yards needed for a first down. Understanding these patterns helps show how NFL coaching strategies have evolved over time.\n\nthe rate held near 12% from 2010 through 2017, then climbed to about 20% by 2021 and stayed there. The change started in 2018.\n\nfirst-half rate went from about 7% to 14.8%, more than doubling. Second half went from 17.6% to 25.8%, up roughly half. So the biggest relative change came when games were still close and early, not in late game desperation.\n\n1-2 yards went from about 35% to 60%. The 3-5 yard band roughly doubled. Anything over 6 yards barely moved in fifteen years. This overall shows risk tolerance for going for it on 4th down gets higher as yards till first down decrease."
   },
   {
-    "objectID": "pages/project/page01.html#plot-header",
-    "href": "pages/project/page01.html#plot-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "Plot Header",
-    "text": "Plot Header"
+    "objectID": "pages/project/page01.html#conclusion",
+    "href": "pages/project/page01.html#conclusion",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "Conclusion",
+    "text": "Conclusion\nOverall this analysis explores how NFL fourth-down strategies have evolved between 2010 and 2024. By looking at overall trends, differences between halves, and yards needed for a first down, we can understand some reasons as to why coaches make decisions. The results suggest that distance is an important factor in fourth-down decision-making, historically there has a been a rise in tolerance for risky plays."
   },
   {
     "objectID": "now.html",
