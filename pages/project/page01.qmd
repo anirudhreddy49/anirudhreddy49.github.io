@@ -11,7 +11,14 @@ library(here)
 library(ggplot2)
 library(dplyr)
 library(scales)
+library(forcats)
+library(tidyr)
 source(here("pages", "project", "src", "functions", "save_plot_as_png.R"))
+
+# NFL palette
+nfl_red  <- "#D50A0A"
+nfl_blue <- "#013369"
+nfl_gray <- "#BFBFBF"
 ```
 
 ```{r getting-data}
@@ -19,18 +26,42 @@ source(here("pages", "project", "src", "functions", "save_plot_as_png.R"))
 #| warning: false
 #| include: false
 
-# run the cleaning script, which reads the raw data and writes the cleaned file
 source(here("pages", "project", "src", "data", "nfl_data_cleaning.R"))
 
-# read the cleaned data produced by the script above
 fourth_down <- readRDS(
   here("pages", "project", "data", "cleaned", "nfl_fourth_down_cleaned.Rds")
 )
+
+# add era, field zone, and ordered distance groupings used across plots
+fourth_down <- fourth_down |>
+  mutate(
+    era = if_else(season <= 2017, "2010-2017", "2018-2024"),
+    field_zone = case_when(
+      yardline_100 <= 20 ~ "Opponent 20 or closer",
+      yardline_100 <= 40 ~ "Opponent 21-40",
+      yardline_100 <= 60 ~ "Midfield",
+      yardline_100 <= 80 ~ "Own 21-40",
+      TRUE ~ "Own 20 or closer"
+    ),
+    field_zone = factor(
+      field_zone,
+      levels = c(
+        "Own 20 or closer", "Own 21-40", "Midfield",
+        "Opponent 21-40", "Opponent 20 or closer"
+      )
+    ),
+    distance_bucket = factor(
+      distance_bucket,
+      levels = c("1-2 yards", "3-5 yards", "6-10 yards", "11+ yards")
+    )
+  )
 ```
 
 ## Introduction
 
-This project examines how NFL teams' fourth-down decision-making changed from 2010 to 2024. Specifically, I investigate whether teams have become more aggressive about going for it on fourth down and how these trends differ by half and yards needed for a first down. Understanding these patterns helps show how NFL coaching strategies have evolved over time.
+{INTRODUCTION GOES HERE}
+
+## Something Changed in 2018
 
 ```{r plot-overall-trend}
 #| echo: false
@@ -41,8 +72,8 @@ overall_trend <- fourth_down |>
   group_by(season) |>
   summarise(go_rate = mean(went_for_it), .groups = "drop") |>
   ggplot(mapping = aes(x = season, y = go_rate)) +
-  geom_line(linewidth = 1, color = "#1B9E77") +
-  geom_point(size = 2, color = "#1B9E77") +
+  geom_line(linewidth = 1, color = nfl_blue) +
+  geom_point(size = 2, color = nfl_blue) +
   scale_y_continuous(labels = label_percent(accuracy = 1)) +
   scale_x_continuous(breaks = seq(2010, 2024, by = 2)) +
   labs(
@@ -60,9 +91,60 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/fourth-down-trend.png){width=90% fig-alt="Line chart of NFL fourth down go-for-it rate by season from 2010 to 2024."}
+![](/pages/project/figs/fourth-down-trend.png){width=90% fig-alt="Line chart of NFL fourth down go-for-it rate by season from 2010 to 2024, flat near 12 percent through 2017 then rising to about 20 percent."}
 
 the rate held near 12% from 2010 through 2017, then climbed to about 20% by 2021 and stayed there. The change started in 2018.
+
+{EXPAND TO 3-5 SENTENCES}
+
+## Is the Trend Real, or Just Noise?
+
+```{r plot-trend-ribbon}
+#| echo: false
+#| message: false
+#| warning: false
+
+trend_ribbon <- fourth_down |>
+  group_by(season) |>
+  summarise(
+    go_rate = mean(went_for_it),
+    n = n(),
+    .groups = "drop"
+  ) |>
+  mutate(
+    se = sqrt(go_rate * (1 - go_rate) / n),
+    lower = go_rate - 1.96 * se,
+    upper = go_rate + 1.96 * se
+  ) |>
+  ggplot(mapping = aes(x = season, y = go_rate)) +
+  geom_ribbon(
+    mapping = aes(ymin = lower, ymax = upper),
+    fill = nfl_gray,
+    alpha = 0.6
+  ) +
+  geom_line(linewidth = 1, color = nfl_blue) +
+  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_x_continuous(breaks = seq(2010, 2024, by = 2)) +
+  labs(
+    title = "The Jump Is Larger Than the Margin of Error",
+    subtitle = "Go-for-it rate with 95% confidence intervals around each season",
+    x = "Season",
+    y = "Fourth-down go-for-it rate",
+    caption = "Source: nflfastR play-by-play, 2010-2024"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  plot = trend_ribbon,
+  file_name = "fourth-down-ribbon.png"
+)
+```
+
+![](/pages/project/figs/fourth-down-ribbon.png){width=90% fig-alt="Line chart of fourth down go-for-it rate by season with a shaded 95 percent confidence band around each estimate."}
+
+{RIBBON ANALYSIS GOES HERE}
+
+## It Was Not Desperation
 
 ```{r plot-by-half}
 #| echo: false
@@ -78,9 +160,11 @@ half_trend <- fourth_down |>
   geom_point(size = 2) +
   scale_y_continuous(labels = label_percent(accuracy = 1)) +
   scale_x_continuous(breaks = seq(2010, 2024, by = 2)) +
-  scale_color_brewer(palette = "Dark2") +
+  scale_color_manual(
+    values = c("First half" = nfl_red, "Second half" = nfl_blue)
+  ) +
   labs(
-    title = "Fourth-Down Decisions Differ by Half",
+    title = "First-Half Attempts Grew Fastest",
     subtitle = "Comparing first-half and second-half go-for-it rates, 2010-2024",
     x = "Season",
     y = "Fourth-down go-for-it rate",
@@ -95,49 +179,394 @@ save_plot_as_png(
 )
 ```
 
-![](/pages/project/figs/fourth-down-by-half.png){width=90% fig-alt="Line chart comparing first half and second half fourth down go-for-it rates by season."}
+![](/pages/project/figs/fourth-down-by-half.png){width=90% fig-alt="Line chart comparing first half and second half fourth down go-for-it rates by season, with both rising after 2017."}
 
 first-half rate went from about 7% to 14.8%, more than doubling. Second half went from 17.6% to 25.8%, up roughly half. So the biggest relative change came when games were still close and early, not in late game desperation.
+
+{EXPAND TO 3-5 SENTENCES}
+
+```{r plot-by-winprob}
+#| echo: false
+#| message: false
+#| warning: false
+
+wp_plot <- fourth_down |>
+  filter(!is.na(wp)) |>
+  mutate(
+    wp_bin = case_when(
+      wp < 0.20 ~ "Losing badly",
+      wp < 0.40 ~ "Behind",
+      wp < 0.60 ~ "Close game",
+      wp < 0.80 ~ "Ahead",
+      TRUE ~ "Winning comfortably"
+    ),
+    wp_bin = factor(
+      wp_bin,
+      levels = c("Losing badly", "Behind", "Close game",
+                 "Ahead", "Winning comfortably")
+    )
+  ) |>
+  group_by(era, wp_bin) |>
+  summarise(
+    go_rate = mean(went_for_it),
+    n = n(),
+    .groups = "drop"
+  ) |>
+  mutate(
+    se = sqrt(go_rate * (1 - go_rate) / n),
+    lower = go_rate - 1.96 * se,
+    upper = go_rate + 1.96 * se
+  ) |>
+  ggplot(mapping = aes(x = wp_bin, y = go_rate, color = era)) +
+  geom_errorbar(
+    mapping = aes(ymin = lower, ymax = upper),
+    width = 0.15,
+    position = position_dodge(width = 0.4)
+  ) +
+  geom_point(
+    size = 3,
+    position = position_dodge(width = 0.4)
+  ) +
+  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_color_manual(
+    values = c("2010-2017" = nfl_gray, "2018-2024" = nfl_red)
+  ) +
+  labs(
+    title = "Aggression Rose at Every Game State",
+    subtitle = "Go-for-it rate by win probability, with 95% confidence intervals",
+    x = "Game state (offense's win probability)",
+    y = "Fourth-down go-for-it rate",
+    color = NULL,
+    caption = "Source: nflfastR play-by-play, 2010-2024"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 20, hjust = 1))
+
+save_plot_as_png(
+  plot = wp_plot,
+  file_name = "fourth-down-by-winprob.png"
+)
+```
+
+![](/pages/project/figs/fourth-down-by-winprob.png){width=90% fig-alt="Dot and interval plot of fourth down go-for-it rate by win probability bin, comparing the 2010 to 2017 era against 2018 to 2024."}
+
+{WIN PROBABILITY ANALYSIS GOES HERE}
+
+## The Change Was Selective
 
 ```{r plot-by-distance}
 #| echo: false
 #| message: false
 #| warning: false
 
-distance_trend <- fourth_down |>
-  mutate(
-    distance_bucket = factor(
-      distance_bucket,
-      levels = c("1-2 yards", "3-5 yards", "6-10 yards", "11+ yards")
-    )
-  ) |>
-  group_by(season, distance_bucket) |>
+distance_dumbbell <- fourth_down |>
+  group_by(distance_bucket, era) |>
   summarise(go_rate = mean(went_for_it), .groups = "drop") |>
-  ggplot(mapping = aes(x = season, y = go_rate, color = distance_bucket)) +
-  geom_line(linewidth = 1) +
-  scale_y_continuous(labels = label_percent(accuracy = 1)) +
-  scale_x_continuous(breaks = seq(2010, 2024, by = 4)) +
-  scale_color_brewer(palette = "Dark2") +
+  pivot_wider(names_from = era, values_from = go_rate) |>
+  rename(early = `2010-2017`, late = `2018-2024`) |>
+  ggplot(mapping = aes(y = fct_rev(distance_bucket))) +
+  geom_segment(
+    mapping = aes(x = early, xend = late, yend = fct_rev(distance_bucket)),
+    color = nfl_gray,
+    linewidth = 2
+  ) +
+  geom_point(mapping = aes(x = early), size = 4, color = nfl_gray) +
+  geom_point(mapping = aes(x = late), size = 4, color = nfl_red) +
+  geom_text(
+    mapping = aes(x = late, label = percent(late, accuracy = 1)),
+    hjust = -0.4,
+    size = 3.5,
+    fontface = "bold",
+    color = nfl_red
+  ) +
+  geom_text(
+    mapping = aes(x = early, label = percent(early, accuracy = 1)),
+    hjust = 1.4,
+    size = 3.5,
+    color = "gray40"
+  ) +
+  scale_x_continuous(
+    labels = label_percent(accuracy = 1),
+    expand = expansion(mult = c(0.12, 0.12))
+  ) +
   labs(
-    title = "Distance Shapes Fourth-Down Decisions",
-    subtitle = "Go-for-it rates by yards needed for a first down, 2010-2024",
-    x = "Season",
-    y = "Fourth-down go-for-it rate",
-    color = "Yards to go",
+    title = "Short Yardage Drove the Entire Shift",
+    subtitle = "Go-for-it rate by yards to go: gray is 2010-2017, red is 2018-2024",
+    x = "Fourth-down go-for-it rate",
+    y = NULL,
     caption = "Source: nflfastR play-by-play, 2010-2024"
   ) +
   theme_minimal()
 
 save_plot_as_png(
-  plot = distance_trend,
-  file_name = "fourth-down-by-distance.png"
+  plot = distance_dumbbell,
+  file_name = "fourth-down-distance-dumbbell.png"
 )
 ```
 
-![](/pages/project/figs/fourth-down-by-distance.png){width=90% fig-alt="Line chart of fourth down go-for-it rate by season, split by yards to go."}
+![](/pages/project/figs/fourth-down-distance-dumbbell.png){width=90% fig-alt="Dumbbell chart comparing go-for-it rates by yards to go between the 2010 to 2017 and 2018 to 2024 eras, with labeled endpoints."}
 
 1-2 yards went from about 35% to 60%. The 3-5 yard band roughly doubled. Anything over 6 yards barely moved in fifteen years. This overall shows risk tolerance for going for it on 4th down gets higher as yards till first down decrease.
 
+{EXPAND TO 3-5 SENTENCES}
+
+```{r plot-heatmap-late}
+#| echo: false
+#| message: false
+#| warning: false
+
+heatmap_late <- fourth_down |>
+  filter(era == "2018-2024") |>
+  group_by(field_zone, distance_bucket) |>
+  summarise(go_rate = mean(went_for_it), .groups = "drop") |>
+  ggplot(mapping = aes(x = distance_bucket, y = field_zone, fill = go_rate)) +
+  geom_tile(color = "white", linewidth = 0.8) +
+  geom_text(
+    mapping = aes(label = percent(go_rate, accuracy = 1)),
+    size = 3.5,
+    fontface = "bold",
+    color = "white"
+  ) +
+  scale_fill_gradient(
+    low = nfl_gray,
+    high = nfl_red,
+    labels = label_percent(accuracy = 1)
+  ) +
+  labs(
+    title = "Where Teams Go for It Now",
+    subtitle = "Go-for-it rate by distance and field position, 2018-2024",
+    x = "Yards to go",
+    y = NULL,
+    fill = "Go-for-it rate",
+    caption = "Source: nflfastR play-by-play, 2010-2024"
+  ) +
+  theme_minimal() +
+  theme(panel.grid = element_blank())
+
+save_plot_as_png(
+  plot = heatmap_late,
+  file_name = "fourth-down-heatmap-late.png"
+)
+```
+
+![](/pages/project/figs/fourth-down-heatmap-late.png){width=90% fig-alt="Heatmap of go-for-it rate by yards to go and field position zone for the 2018 to 2024 seasons, with each cell labeled."}
+
+{HEATMAP ANALYSIS GOES HERE}
+
+```{r plot-heatmap-change}
+#| echo: false
+#| message: false
+#| warning: false
+
+heatmap_change <- fourth_down |>
+  group_by(field_zone, distance_bucket, era) |>
+  summarise(go_rate = mean(went_for_it), .groups = "drop") |>
+  pivot_wider(names_from = era, values_from = go_rate) |>
+  mutate(change = `2018-2024` - `2010-2017`) |>
+  ggplot(mapping = aes(x = distance_bucket, y = field_zone, fill = change)) +
+  geom_tile(color = "white", linewidth = 0.8) +
+  geom_text(
+    mapping = aes(label = percent(change, accuracy = 1)),
+    size = 3.5,
+    fontface = "bold"
+  ) +
+  scale_fill_gradient2(
+    low = nfl_blue,
+    mid = "white",
+    high = nfl_red,
+    midpoint = 0,
+    labels = label_percent(accuracy = 1)
+  ) +
+  labs(
+    title = "The Change Concentrated in a Few Situations",
+    subtitle = "Change in go-for-it rate from 2010-2017 to 2018-2024",
+    x = "Yards to go",
+    y = NULL,
+    fill = "Change",
+    caption = "Source: nflfastR play-by-play, 2010-2024"
+  ) +
+  theme_minimal() +
+  theme(panel.grid = element_blank())
+
+save_plot_as_png(
+  plot = heatmap_change,
+  file_name = "fourth-down-heatmap-change.png"
+)
+```
+
+![](/pages/project/figs/fourth-down-heatmap-change.png){width=90% fig-alt="Heatmap showing the change in go-for-it rate between the two eras across yards to go and field position, with labeled cells."}
+
+{CHANGE HEATMAP ANALYSIS GOES HERE}
+
+## What Teams Stopped Doing
+
+```{r plot-playtype-area}
+#| echo: false
+#| message: false
+#| warning: false
+
+playtype_area <- fourth_down |>
+  mutate(
+    decision = case_when(
+      went_for_it ~ "Went for it",
+      play_type == "punt" ~ "Punt",
+      play_type == "field_goal" ~ "Field goal"
+    ),
+    decision = factor(
+      decision,
+      levels = c("Punt", "Field goal", "Went for it")
+    )
+  ) |>
+  count(season, decision) |>
+  group_by(season) |>
+  mutate(share = n / sum(n)) |>
+  ungroup() |>
+  ggplot(mapping = aes(x = season, y = share, fill = decision)) +
+  geom_area() +
+  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_x_continuous(breaks = seq(2010, 2024, by = 2)) +
+  scale_fill_manual(
+    values = c(
+      "Punt" = nfl_gray,
+      "Field goal" = nfl_blue,
+      "Went for it" = nfl_red
+    )
+  ) +
+  labs(
+    title = "Going for It Came Out of the Punt Game",
+    subtitle = "Share of all fourth-down plays by decision, 2010-2024",
+    x = "Season",
+    y = "Share of fourth downs",
+    fill = NULL,
+    caption = "Source: nflfastR play-by-play, 2010-2024"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  plot = playtype_area,
+  file_name = "fourth-down-playtype-area.png"
+)
+```
+
+![](/pages/project/figs/fourth-down-playtype-area.png){width=90% fig-alt="Stacked area chart showing the share of fourth down plays that were punts, field goals, or conversion attempts from 2010 to 2024."}
+
+{STACKED AREA ANALYSIS GOES HERE}
+
+```{r plot-playtype-bar}
+#| echo: false
+#| message: false
+#| warning: false
+
+playtype_bar <- fourth_down |>
+  mutate(
+    decision = case_when(
+      went_for_it ~ "Went for it",
+      play_type == "punt" ~ "Punt",
+      play_type == "field_goal" ~ "Field goal"
+    ),
+    decision = factor(
+      decision,
+      levels = c("Punt", "Field goal", "Went for it")
+    )
+  ) |>
+  count(era, decision) |>
+  group_by(era) |>
+  mutate(share = n / sum(n)) |>
+  ungroup() |>
+  ggplot(mapping = aes(x = era, y = share, fill = decision)) +
+  geom_col(position = position_fill(reverse = TRUE), width = 0.6) +
+  geom_text(
+    mapping = aes(label = percent(share, accuracy = 1)),
+    position = position_fill(vjust = 0.5, reverse = TRUE),
+    fontface = "bold",
+    color = "white",
+    size = 4
+  ) +
+  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_fill_manual(
+    values = c(
+      "Punt" = nfl_gray,
+      "Field goal" = nfl_blue,
+      "Went for it" = nfl_red
+    )
+  ) +
+  coord_flip() +
+  labs(
+    title = "Fourth-Down Decisions, Before and After",
+    subtitle = "Share of fourth-down plays by decision in each era",
+    x = NULL,
+    y = "Share of fourth downs",
+    fill = NULL,
+    caption = "Source: nflfastR play-by-play, 2010-2024"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  plot = playtype_bar,
+  file_name = "fourth-down-playtype-bar.png"
+)
+```
+
+![](/pages/project/figs/fourth-down-playtype-bar.png){width=90% fig-alt="Horizontal stacked bar chart comparing the share of punts, field goals, and conversion attempts between the two eras, with labeled segments."}
+
+{STACKED BAR ANALYSIS GOES HERE}
+
+## Who Moved First
+
+```{r plot-team-dumbbell}
+#| echo: false
+#| message: false
+#| warning: false
+
+team_dumbbell <- fourth_down |>
+  filter(!is.na(posteam)) |>
+  group_by(posteam, era) |>
+  summarise(go_rate = mean(went_for_it), .groups = "drop") |>
+  pivot_wider(names_from = era, values_from = go_rate) |>
+  rename(early = `2010-2017`, late = `2018-2024`) |>
+  filter(!is.na(early), !is.na(late)) |>
+  mutate(
+    change = late - early,
+    posteam = fct_reorder(posteam, change)
+  ) |>
+  ggplot(mapping = aes(y = posteam)) +
+  geom_segment(
+    mapping = aes(x = early, xend = late, yend = posteam),
+    color = nfl_gray,
+    linewidth = 1.2
+  ) +
+  geom_point(mapping = aes(x = early), size = 2, color = nfl_gray) +
+  geom_point(mapping = aes(x = late), size = 2, color = nfl_red) +
+  scale_x_continuous(labels = label_percent(accuracy = 1)) +
+  labs(
+    title = "Every Team Moved, But Not by the Same Amount",
+    subtitle = "Go-for-it rate by team: gray is 2010-2017, red is 2018-2024",
+    x = "Fourth-down go-for-it rate",
+    y = NULL,
+    caption = "Source: nflfastR play-by-play, 2010-2024"
+  ) +
+  theme_minimal() +
+  theme(axis.text.y = element_text(size = 7))
+
+save_plot_as_png(
+  plot = team_dumbbell,
+  file_name = "fourth-down-team-dumbbell.png"
+)
+```
+
+![](/pages/project/figs/fourth-down-team-dumbbell.png){width=90% fig-alt="Dumbbell chart showing each NFL team's go-for-it rate in the 2010 to 2017 era versus the 2018 to 2024 era, sorted by size of change."}
+
+{TEAM ANALYSIS GOES HERE}
+
 ## Conclusion
 
-Overall this analysis explores how NFL fourth-down strategies have evolved between 2010 and 2024. By looking at overall trends, differences between halves, and yards needed for a first down, we can  understand some reasons as to why coaches make decisions. The results suggest that distance is an important factor in fourth-down decision-making, historically there has a been a rise in tolerance for risky plays.
+{CONCLUSION GOES HERE}
+
+## Data Source
+
+{DATA SOURCE CITATION GOES HERE}
+
+## References
+
+{DESIGN AND READING CITATIONS GO HERE}
+
