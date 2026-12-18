@@ -4,21 +4,70 @@
     "href": "pages/project/page01.html",
     "title": "Fourth Down Aggression in the NFL",
     "section": "",
-    "text": "This project examines how NFL teams’ fourth-down decision-making changed from 2010 to 2024. Specifically, I investigate whether teams have become more aggressive about going for it on fourth down and how these trends differ by half and yards needed for a first down. Understanding these patterns helps show how NFL coaching strategies have evolved over time.\n\nthe rate held near 12% from 2010 through 2017, then climbed to about 20% by 2021 and stayed there. The change started in 2018.\n\nfirst-half rate went from about 7% to 14.8%, more than doubling. Second half went from 17.6% to 25.8%, up roughly half. So the biggest relative change came when games were still close and early, not in late game desperation.\n\n1-2 yards went from about 35% to 60%. The 3-5 yard band roughly doubled. Anything over 6 yards barely moved in fifteen years. This overall shows risk tolerance for going for it on 4th down gets higher as yards till first down decrease."
+    "text": "On fourth and two at midfield, a team down by four with a minute left has little reason to punt. The offense might never get the ball back. I was more interested in that same play in the first quarter of a tie game. Are NFL coaches more willing to go for it in that situation than they used to be?\nI looked at NFL play-by-play data from 2010 to 2024. For each season, I calculated how often teams went for it on fourth down. I counted both successful and unsuccessful attempts. My focus was on the call the coach made before the snap.\nI expected most of the increase to come late in games, especially for teams playing from behind. I also expected the biggest change to come on fourth and short. I was right about the distance, but the first-half numbers surprised me."
   },
   {
     "objectID": "pages/project/page01.html#introduction",
     "href": "pages/project/page01.html#introduction",
     "title": "Fourth Down Aggression in the NFL",
     "section": "",
-    "text": "This project examines how NFL teams’ fourth-down decision-making changed from 2010 to 2024. Specifically, I investigate whether teams have become more aggressive about going for it on fourth down and how these trends differ by half and yards needed for a first down. Understanding these patterns helps show how NFL coaching strategies have evolved over time.\n\nthe rate held near 12% from 2010 through 2017, then climbed to about 20% by 2021 and stayed there. The change started in 2018.\n\nfirst-half rate went from about 7% to 14.8%, more than doubling. Second half went from 17.6% to 25.8%, up roughly half. So the biggest relative change came when games were still close and early, not in late game desperation.\n\n1-2 yards went from about 35% to 60%. The 3-5 yard band roughly doubled. Anything over 6 yards barely moved in fifteen years. This overall shows risk tolerance for going for it on 4th down gets higher as yards till first down decrease."
+    "text": "On fourth and two at midfield, a team down by four with a minute left has little reason to punt. The offense might never get the ball back. I was more interested in that same play in the first quarter of a tie game. Are NFL coaches more willing to go for it in that situation than they used to be?\nI looked at NFL play-by-play data from 2010 to 2024. For each season, I calculated how often teams went for it on fourth down. I counted both successful and unsuccessful attempts. My focus was on the call the coach made before the snap.\nI expected most of the increase to come late in games, especially for teams playing from behind. I also expected the biggest change to come on fourth and short. I was right about the distance, but the first-half numbers surprised me."
+  },
+  {
+    "objectID": "pages/project/page01.html#part-1-how-fourth-down-changed",
+    "href": "pages/project/page01.html#part-1-how-fourth-down-changed",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "Part 1 · How Fourth Down Changed",
+    "text": "Part 1 · How Fourth Down Changed\n\nFourth Downs Over 15 Seasons\n\nI started with the league average to see when teams began going for it more often. From 2010 through 2017, the rate stayed around 12%. It started climbing in 2018 and reached about 20% by 2021. That’s a jump from roughly one in eight fourth downs to one in five. The rate changed more in those four seasons than it had in the previous eight.\n\n\nHow Clear Was the Increase?\n\nSome of the smaller changes in the first graph could be due to chance. I added the gray band to show the 95% confidence interval for each season. Even the bottom of the 2021 interval sits above the top of every interval before 2018. The higher rates also lasted several seasons, making random variation an unlikely explanation. Since the rise started in 2018, I compared the 2010–2017 seasons with the 2018–2024 seasons.\n\n\nFirst Half vs. Second Half\n\nI expected a much larger increase in the second half since teams have less time to catch up. The second-half rate rose from 17.6% to 25.8%, an increase of about 47%. In the first half, the rate more than doubled from 7% to 14.8%. The gap between the two halves barely changed. It started at 10.6 percentage points and ended at 11.\n\n\nWin Probability\n\nA team can be down by two touchdowns well before halftime. So I also grouped fourth downs by the offense’s estimated chance of winning before the play. Teams went for it more often in all five groups after 2017. That included teams with at least an 80% chance of winning. Teams trying to catch up late in games could only explain part of the increase."
+  },
+  {
+    "objectID": "pages/project/page01.html#part-2-which-fourth-downs-changed-the-most",
+    "href": "pages/project/page01.html#part-2-which-fourth-downs-changed-the-most",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "Part 2 · Which Fourth Downs Changed the Most?",
+    "text": "Part 2 · Which Fourth Downs Changed the Most?\n\nYards to Go\n\nThe increase was much more concentrated once I grouped plays by yards to go. With one or two yards to go, the rate rose from 31% to 53%. With three to five yards to go, it rose from 12% to 18%. There was very little change with six or more yards to go. The jump to 53% meant that going for it had become the more common call on fourth and short.\n\n\nField Position\n\nThe previous graph treats fourth and two at either 30-yard line the same. A failed attempt at your own 30, though, gives the other team great field position. From 2018 to 2024, teams went for it on 70% of fourth-and-short plays between the opponent’s 21- and 40-yard lines. That’s 17 percentage points above the league average for plays with one or two yards to go. On fourth and long in their own territory, teams went for it just 3% to 4% of the time.\n\n\nWhere Was the Biggest Increase?\n\nI expected the biggest increase to come in that same area of the field. It actually came a little farther back, around midfield. With one or two yards to go there, the rate rose by 32 percentage points. Across the entire field, the increase for that same distance was 22 percentage points. A few other combinations of distance and field position even saw small declines."
+  },
+  {
+    "objectID": "pages/project/page01.html#part-3-what-happened-to-punts-and-field-goals",
+    "href": "pages/project/page01.html#part-3-what-happened-to-punts-and-field-goals",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "Part 3 · What Happened to Punts and Field Goals?",
+    "text": "Part 3 · What Happened to Punts and Field Goals?\n\nFourth-Down Decisions by Season\n\nThe jump near midfield made me wonder how often teams were passing up a punt. I compared punts, field goal attempts, and tries for a first down each season. After 2017, the share of punts fell as the share of conversion attempts grew. The blue band for field goals moves up on the graph, but it stays about the same width. Teams were still attempting field goals about as often as before.\n\n\nComparing the Two Periods\n\nGrouping the seasons into two periods makes the change easier to measure. Punts fell from 64% of fourth downs to 56%, while attempts to convert rose from 12% to 19%. Field goal attempts went up slightly from 24% to 25%. Before 2018, field goal attempts were twice as common as tries for a first down. From 2018 to 2024, only six percentage points separated the two.\n\n\nWhich Teams Changed the Most?\n\nA few aggressive teams could have pulled up the league average. To see how widespread the change was, I compared each team’s rates across the two periods. The Detroit Lions had the largest increase, and the New Orleans Saints had the smallest. I was surprised to see every red dot to the right of its gray dot. Even the teams at the bottom of the graph went for it more often after 2017."
   },
   {
     "objectID": "pages/project/page01.html#conclusion",
     "href": "pages/project/page01.html#conclusion",
     "title": "Fourth Down Aggression in the NFL",
     "section": "Conclusion",
-    "text": "Conclusion\nOverall this analysis explores how NFL fourth-down strategies have evolved between 2010 and 2024. By looking at overall trends, differences between halves, and yards needed for a first down, we can understand some reasons as to why coaches make decisions. The results suggest that distance is an important factor in fourth-down decision-making, historically there has a been a rise in tolerance for risky plays."
+    "text": "Conclusion\nNFL teams went for it (opted out of field goal/punt) more often after 2017, mostly at the expense of punts. For every 100 fourth downs, teams went for it seven more times and punted eight fewer times. Field goal attempts barely changed.\nI expected most of the increase to come late in games. The rate actually rose about eight percentage points in each half. Even teams that were likely to win went for it more often. Which makes sense as a losing team’s desperation can be reason to go for it, however it is interesting that teams who are up in score go for it more as well as they have more to lose by turning over the ball in an advantageous area.\nFourth and two at midfield turned out to be a good example of what changed. With one or two yards to go in the midfield area, the rate rose 32 percentage points. That’s more than four times the increase for the league overall. With six or more yards to go, very little changed.\nThis ultimately shows us coaches became much more willing to pass up a punt when a first down was only a yard or two away."
+  },
+  {
+    "objectID": "pages/project/page01.html#notes-and-limitations",
+    "href": "pages/project/page01.html#notes-and-limitations",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "Notes and Limitations",
+    "text": "Notes and Limitations\n\nThe second-half numbers include overtime.\nThe first heatmap shows attempt rates. The second shows changes in percentage points.\nThe confidence intervals treat each play as independent. Decisions by the same coach can definitely be related.\nThe graphs show how often teams went for it. They fail to demonstrate if the decision was correct or not."
+  },
+  {
+    "objectID": "pages/project/page01.html#data-source",
+    "href": "pages/project/page01.html#data-source",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "Data Source",
+    "text": "Data Source\nCarl S, Baldwin B (2026). nflfastR: Functions to Efficiently Access NFL Play by Play Data. doi:10.32614/CRAN.package.nflfastR https://doi.org/10.32614/CRAN.package.nflfastR. R package version 6.0.0, https://CRAN.R-project.org/package=nflfastR. I used only nflfastR throughout the completion of this project."
+  },
+  {
+    "objectID": "pages/project/page01.html#references",
+    "href": "pages/project/page01.html#references",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "References",
+    "text": "References\nCorrell, M., & Gleicher, M. (2014). I shaded the area around the line to show the uncertainty in each season’s rate.\nHeer, J., & Bostock, M. (2010). I placed both dots on the same axis to make each team’s change easier to see.\nLiu, Y., & Heer, J. (2018). I used red for increases and blue for decreases. White marks no change.\nMatlen, B. J., Gentner, D., & Franconeri, S. L. (2020). I kept the same layout in both heatmaps so readers could compare the same play in each one.\nZacks, J., & Tversky, B. (1999). I used a line to show the trend over time and bars to compare the two periods.\nFygenson, R., Franconeri, S., & Bertini, E. (2024). I sorted the teams by how much their fourth-down attempt rates changed. This made it easier to see which teams changed the most.\nMichal, A. L., & Franconeri, S. L. (2017). I used gray for the earlier seasons and red for the more recent seasons. This draws attention to how much fourth-down decisions have changed while keeping the earlier numbers visible for comparison."
+  },
+  {
+    "objectID": "pages/project/page01.html#integrity-disclosure",
+    "href": "pages/project/page01.html#integrity-disclosure",
+    "title": "Fourth Down Aggression in the NFL",
+    "section": "Integrity Disclosure",
+    "text": "Integrity Disclosure\nAI was solely used to provide me with code, and check my grammar. The writing and analysis was done by me, Anirudh Reddy."
   },
   {
     "objectID": "now.html",
@@ -114,43 +163,8 @@
   {
     "objectID": "pages/project/index.html",
     "href": "pages/project/index.html",
-    "title": "This is the pages/project/index page title",
+    "title": "Fourth Down Aggression in the NFL",
     "section": "",
-    "text": "This is a Quarto website. This pages/project/index.qmd file could very well contain all of your plots and your entire data story if your goal is present such a story linearly. If so, you can remove teh content needed for the pages/page01.qmd file and adjust your _quarto.yml file to remove the Drop down tab from the navbar (left). If your story is linear, just be careful to arrange your headers, plots, and written content in the order they should appear."
-  },
-  {
-    "objectID": "pages/project/index.html#this-is-a-header",
-    "href": "pages/project/index.html#this-is-a-header",
-    "title": "This is the pages/project/index page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\n\n\nAnd a code block"
-  },
-  {
-    "objectID": "pages/project/index.html#plot-header",
-    "href": "pages/project/index.html#plot-header",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Header",
-    "text": "Plot Header\n\n\n\nCaption Text"
-  },
-  {
-    "objectID": "pages/project/index.html#plot-explanation",
-    "href": "pages/project/index.html#plot-explanation",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Explanation",
-    "text": "Plot Explanation\nBlah, blah, blah …"
-  },
-  {
-    "objectID": "pages/project/index.html#plot-header-1",
-    "href": "pages/project/index.html#plot-header-1",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Header",
-    "text": "Plot Header\n\n\n\nCaption Text"
-  },
-  {
-    "objectID": "pages/project/index.html#plot-explanation-1",
-    "href": "pages/project/index.html#plot-explanation-1",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Explanation",
-    "text": "Plot Explanation\nBlah, blah, blah …"
+    "text": "How NFL fourth-down decisions changed from 2010 to 2024, using play-by-play data from all 15 seasons.\nRead the project"
   }
 ]

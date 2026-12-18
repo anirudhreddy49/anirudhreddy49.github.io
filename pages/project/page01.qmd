@@ -1,5 +1,7 @@
 ---
 title: "Fourth Down Aggression in the NFL"
+Name: "Anirudh Reddy"
+Class: "Data Visualization"
 ---
 
 ```{r loading-libraries-and-functions}
@@ -59,9 +61,15 @@ fourth_down <- fourth_down |>
 
 ## Introduction
 
-{INTRODUCTION GOES HERE}
+On fourth and two at midfield, a team down by four with a minute left has little reason to punt. The offense might never get the ball back. I was more interested in that same play in the first quarter of a tie game. Are NFL coaches more willing to go for it in that situation than they used to be?
 
-## Something Changed in 2018
+I looked at NFL play-by-play data from 2010 to 2024. For each season, I calculated how often teams went for it on fourth down. I counted both successful and unsuccessful attempts. My focus was on the call the coach made before the snap.
+
+I expected most of the increase to come late in games, especially for teams playing from behind. I also expected the biggest change to come on fourth and short. I was right about the distance, but the first-half numbers surprised me.
+
+## Part 1 · How Fourth Down Changed
+
+### Fourth Downs Over 15 Seasons
 
 ```{r plot-overall-trend}
 #| echo: false
@@ -93,11 +101,9 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-trend.png){width=90% fig-alt="Line chart of NFL fourth down go-for-it rate by season from 2010 to 2024, flat near 12 percent through 2017 then rising to about 20 percent."}
 
-the rate held near 12% from 2010 through 2017, then climbed to about 20% by 2021 and stayed there. The change started in 2018.
+I started with the league average to see when teams began going for it more often. From 2010 through 2017, the rate stayed around 12%. It started climbing in 2018 and reached about 20% by 2021. That’s a jump from roughly one in eight fourth downs to one in five. The rate changed more in those four seasons than it had in the previous eight.
 
-{EXPAND TO 3-5 SENTENCES}
-
-## Is the Trend Real, or Just Noise?
+### How Clear Was the Increase?
 
 ```{r plot-trend-ribbon}
 #| echo: false
@@ -142,9 +148,9 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-ribbon.png){width=90% fig-alt="Line chart of fourth down go-for-it rate by season with a shaded 95 percent confidence band around each estimate."}
 
-{RIBBON ANALYSIS GOES HERE}
+Some of the smaller changes in the first graph could be due to chance. I added the gray band to show the 95% confidence interval for each season. Even the bottom of the 2021 interval sits above the top of every interval before 2018. The higher rates also lasted several seasons, making random variation an unlikely explanation. Since the rise started in 2018, I compared the 2010–2017 seasons with the 2018–2024 seasons.
 
-## It Was Not Desperation
+### First Half vs. Second Half
 
 ```{r plot-by-half}
 #| echo: false
@@ -181,9 +187,9 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-by-half.png){width=90% fig-alt="Line chart comparing first half and second half fourth down go-for-it rates by season, with both rising after 2017."}
 
-first-half rate went from about 7% to 14.8%, more than doubling. Second half went from 17.6% to 25.8%, up roughly half. So the biggest relative change came when games were still close and early, not in late game desperation.
+I expected a much larger increase in the second half since teams have less time to catch up. The second-half rate rose from 17.6% to 25.8%, an increase of about 47%. In the first half, the rate more than doubled from 7% to 14.8%. The gap between the two halves barely changed. It started at 10.6 percentage points and ended at 11.
 
-{EXPAND TO 3-5 SENTENCES}
+### Win Probability
 
 ```{r plot-by-winprob}
 #| echo: false
@@ -202,8 +208,8 @@ wp_plot <- fourth_down |>
     ),
     wp_bin = factor(
       wp_bin,
-      levels = c("Losing badly", "Behind", "Close game",
-                 "Ahead", "Winning comfortably")
+      levels = c("Winning comfortably", "Ahead", "Close game",
+                 "Behind", "Losing badly")
     )
   ) |>
   group_by(era, wp_bin) |>
@@ -217,30 +223,29 @@ wp_plot <- fourth_down |>
     lower = go_rate - 1.96 * se,
     upper = go_rate + 1.96 * se
   ) |>
-  ggplot(mapping = aes(x = wp_bin, y = go_rate, color = era)) +
-  geom_errorbar(
-    mapping = aes(ymin = lower, ymax = upper),
-    width = 0.15,
+  ggplot(mapping = aes(x = go_rate, y = wp_bin, color = era)) +
+  geom_errorbarh(
+    mapping = aes(xmin = lower, xmax = upper),
+    height = 0.15,
     position = position_dodge(width = 0.4)
   ) +
   geom_point(
     size = 3,
     position = position_dodge(width = 0.4)
   ) +
-  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_x_continuous(labels = label_percent(accuracy = 1)) +
   scale_color_manual(
     values = c("2010-2017" = nfl_gray, "2018-2024" = nfl_red)
   ) +
   labs(
     title = "Aggression Rose at Every Game State",
     subtitle = "Go-for-it rate by win probability, with 95% confidence intervals",
-    x = "Game state (offense's win probability)",
-    y = "Fourth-down go-for-it rate",
+    x = "Fourth-down go-for-it rate",
+    y = NULL,
     color = NULL,
     caption = "Source: nflfastR play-by-play, 2010-2024"
   ) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 20, hjust = 1))
+  theme_minimal()
 
 save_plot_as_png(
   plot = wp_plot,
@@ -250,9 +255,11 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-by-winprob.png){width=90% fig-alt="Dot and interval plot of fourth down go-for-it rate by win probability bin, comparing the 2010 to 2017 era against 2018 to 2024."}
 
-{WIN PROBABILITY ANALYSIS GOES HERE}
+A team can be down by two touchdowns well before halftime. So I also grouped fourth downs by the offense’s estimated chance of winning before the play. Teams went for it more often in all five groups after 2017. That included teams with at least an 80% chance of winning. Teams trying to catch up late in games could only explain part of the increase.
 
-## The Change Was Selective
+## Part 2 · Which Fourth Downs Changed the Most?
+
+### Yards to Go
 
 ```{r plot-by-distance}
 #| echo: false
@@ -287,7 +294,7 @@ distance_dumbbell <- fourth_down |>
   ) +
   scale_x_continuous(
     labels = label_percent(accuracy = 1),
-    expand = expansion(mult = c(0.12, 0.12))
+    expand = expansion(mult = c(0.15, 0.20))
   ) +
   labs(
     title = "Short Yardage Drove the Entire Shift",
@@ -306,9 +313,9 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-distance-dumbbell.png){width=90% fig-alt="Dumbbell chart comparing go-for-it rates by yards to go between the 2010 to 2017 and 2018 to 2024 eras, with labeled endpoints."}
 
-1-2 yards went from about 35% to 60%. The 3-5 yard band roughly doubled. Anything over 6 yards barely moved in fifteen years. This overall shows risk tolerance for going for it on 4th down gets higher as yards till first down decrease.
+The increase was much more concentrated once I grouped plays by yards to go. With one or two yards to go, the rate rose from 31% to 53%. With three to five yards to go, it rose from 12% to 18%. There was very little change with six or more yards to go. The jump to 53% meant that going for it had become the more common call on fourth and short.
 
-{EXPAND TO 3-5 SENTENCES}
+### Field Position
 
 ```{r plot-heatmap-late}
 #| echo: false
@@ -322,10 +329,16 @@ heatmap_late <- fourth_down |>
   ggplot(mapping = aes(x = distance_bucket, y = field_zone, fill = go_rate)) +
   geom_tile(color = "white", linewidth = 0.8) +
   geom_text(
-    mapping = aes(label = percent(go_rate, accuracy = 1)),
+    mapping = aes(
+      label = percent(go_rate, accuracy = 1),
+      color = go_rate > 0.35
+    ),
     size = 3.5,
-    fontface = "bold",
-    color = "white"
+    fontface = "bold"
+  ) +
+  scale_color_manual(
+    values = c(`TRUE` = "white", `FALSE` = "gray20"),
+    guide = "none"
   ) +
   scale_fill_gradient(
     low = nfl_gray,
@@ -341,7 +354,10 @@ heatmap_late <- fourth_down |>
     caption = "Source: nflfastR play-by-play, 2010-2024"
   ) +
   theme_minimal() +
-  theme(panel.grid = element_blank())
+  theme(
+    panel.grid = element_blank(),
+    axis.text.x = element_text(angle = 25, hjust = 1)
+  )
 
 save_plot_as_png(
   plot = heatmap_late,
@@ -351,7 +367,9 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-heatmap-late.png){width=90% fig-alt="Heatmap of go-for-it rate by yards to go and field position zone for the 2018 to 2024 seasons, with each cell labeled."}
 
-{HEATMAP ANALYSIS GOES HERE}
+The previous graph treats fourth and two at either 30-yard line the same. A failed attempt at your own 30, though, gives the other team great field position. From 2018 to 2024, teams went for it on 70% of fourth-and-short plays between the opponent’s 21- and 40-yard lines. That’s 17 percentage points above the league average for plays with one or two yards to go. On fourth and long in their own territory, teams went for it just 3% to 4% of the time.
+
+### Where Was the Biggest Increase?
 
 ```{r plot-heatmap-change}
 #| echo: false
@@ -386,7 +404,10 @@ heatmap_change <- fourth_down |>
     caption = "Source: nflfastR play-by-play, 2010-2024"
   ) +
   theme_minimal() +
-  theme(panel.grid = element_blank())
+  theme(
+    panel.grid = element_blank(),
+    axis.text.x = element_text(angle = 25, hjust = 1)
+  )
 
 save_plot_as_png(
   plot = heatmap_change,
@@ -396,9 +417,11 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-heatmap-change.png){width=90% fig-alt="Heatmap showing the change in go-for-it rate between the two eras across yards to go and field position, with labeled cells."}
 
-{CHANGE HEATMAP ANALYSIS GOES HERE}
+I expected the biggest increase to come in that same area of the field. It actually came a little farther back, around midfield. With one or two yards to go there, the rate rose by 32 percentage points. Across the entire field, the increase for that same distance was 22 percentage points. A few other combinations of distance and field position even saw small declines.
 
-## What Teams Stopped Doing
+## Part 3 · What Happened to Punts and Field Goals?
+
+### Fourth-Down Decisions by Season
 
 ```{r plot-playtype-area}
 #| echo: false
@@ -424,7 +447,7 @@ playtype_area <- fourth_down |>
   ggplot(mapping = aes(x = season, y = share, fill = decision)) +
   geom_area() +
   scale_y_continuous(labels = label_percent(accuracy = 1)) +
-  scale_x_continuous(breaks = seq(2010, 2024, by = 2)) +
+  scale_x_continuous(breaks = seq(2010, 2024, by = 3)) +
   scale_fill_manual(
     values = c(
       "Punt" = nfl_gray,
@@ -450,7 +473,9 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-playtype-area.png){width=90% fig-alt="Stacked area chart showing the share of fourth down plays that were punts, field goals, or conversion attempts from 2010 to 2024."}
 
-{STACKED AREA ANALYSIS GOES HERE}
+The jump near midfield made me wonder how often teams were passing up a punt. I compared punts, field goal attempts, and tries for a first down each season. After 2017, the share of punts fell as the share of conversion attempts grew. The blue band for field goals moves up on the graph, but it stays about the same width. Teams were still attempting field goals about as often as before.
+
+### Comparing the Two Periods
 
 ```{r plot-playtype-bar}
 #| echo: false
@@ -509,9 +534,9 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-playtype-bar.png){width=90% fig-alt="Horizontal stacked bar chart comparing the share of punts, field goals, and conversion attempts between the two eras, with labeled segments."}
 
-{STACKED BAR ANALYSIS GOES HERE}
+Grouping the seasons into two periods makes the change easier to measure. Punts fell from 64% of fourth downs to 56%, while attempts to convert rose from 12% to 19%. Field goal attempts went up slightly from 24% to 25%. Before 2018, field goal attempts were twice as common as tries for a first down. From 2018 to 2024, only six percentage points separated the two.
 
-## Who Moved First
+### Which Teams Changed the Most?
 
 ```{r plot-team-dumbbell}
 #| echo: false
@@ -556,17 +581,51 @@ save_plot_as_png(
 
 ![](/pages/project/figs/fourth-down-team-dumbbell.png){width=90% fig-alt="Dumbbell chart showing each NFL team's go-for-it rate in the 2010 to 2017 era versus the 2018 to 2024 era, sorted by size of change."}
 
-{TEAM ANALYSIS GOES HERE}
+A few aggressive teams could have pulled up the league average. To see how widespread the change was, I compared each team’s rates across the two periods. The Detroit Lions had the largest increase, and the New Orleans Saints had the smallest. I was surprised to see every red dot to the right of its gray dot. Even the teams at the bottom of the graph went for it more often after 2017.
+
 
 ## Conclusion
 
-{CONCLUSION GOES HERE}
+NFL teams went for it (opted out of field goal/punt) more often after 2017, mostly at the expense of punts. For every 100 fourth downs, teams went for it seven more times and punted eight fewer times. Field goal attempts barely changed.
+
+I expected most of the increase to come late in games. The rate actually rose about eight percentage points in each half. Even teams that were likely to win went for it more often. Which makes sense as a losing team's desperation can be reason to go for it, however it is interesting that teams who are up in score go for it more as well as they have more to lose by turning over the ball in an advantageous area.
+
+Fourth and two at midfield turned out to be a good example of what changed. With one or two yards to go in the midfield area, the rate rose 32 percentage points. That’s more than four times the increase for the league overall. With six or more yards to go, very little changed.
+
+This ultimately shows us coaches became much more willing to pass up a punt when a first down was only a yard or two away.
+
+## Notes and Limitations
+
+- The second-half numbers include overtime.
+- The first heatmap shows attempt rates. The second shows changes in percentage points.
+- The confidence intervals treat each play as independent. Decisions by the same coach can definitely be related.
+- The graphs show how often teams went for it. They fail to demonstrate if the decision was correct or not.
 
 ## Data Source
 
-{DATA SOURCE CITATION GOES HERE}
+Carl S, Baldwin B (2026). _nflfastR: Functions to Efficiently
+  Access NFL Play by Play Data_.
+  doi:10.32614/CRAN.package.nflfastR
+  <https://doi.org/10.32614/CRAN.package.nflfastR>. R package
+  version 6.0.0, <https://CRAN.R-project.org/package=nflfastR>.
+I used only nflfastR throughout the completion of this project.
 
 ## References
 
-{DESIGN AND READING CITATIONS GO HERE}
+Correll, M., & Gleicher, M. (2014). I shaded the area around the line to show the uncertainty in each season’s rate.
 
+Heer, J., & Bostock, M. (2010). I placed both dots on the same axis to make each team’s change easier to see.
+
+Liu, Y., & Heer, J. (2018). I used red for increases and blue for decreases. White marks no change.
+
+Matlen, B. J., Gentner, D., & Franconeri, S. L. (2020). I kept the same layout in both heatmaps so readers could compare the same play in each one.
+
+Zacks, J., & Tversky, B. (1999). I used a line to show the trend over time and bars to compare the two periods.
+
+Fygenson, R., Franconeri, S., & Bertini, E. (2024). I sorted the teams by how much their fourth-down attempt rates changed. This made it easier to see which teams changed the most.
+
+Michal, A. L., & Franconeri, S. L. (2017). I used gray for the earlier seasons and red for the more recent seasons. This draws attention to how much fourth-down decisions have changed while keeping the earlier numbers visible for comparison.
+
+## Integrity Disclosure
+
+AI was solely used to provide me with code, and check my grammar. The writing and analysis was done by me, Anirudh Reddy.
