@@ -1,13 +1,21 @@
 ---
-title: "This is the about.qmd page title"
+title: "About"
 ---
 
-This is a Quarto website.
+I'm Anirudh Reddy, a senior at Claremont McKenna College studying Economics with a minor in Data Science. I grew up in Plano, Texas.
 
-## This is a header
+## Tennis
 
-With content ... 
+I play varsity tennis for the CMC Stags in NCAA Division III. I was ITA Indoor Champion in 2025 and 2026, NCAA Runner-Up in 2024 and 2026, and made the All-Academic Team in 2023 and 2024. I also serve as my team's elected representative to the Student-Athlete Advisory Committee.
 
-### And a sub-header 
+## Work
 
-And more content ... 
+My work sits where finance meets data. I've interned in treasury at Adtran Holdings and in financial analysis at Liberty Latin America, and I currently work as an associate consultant with Pomona Consulting Group. Most of what I do involves building reporting and automation in Python, SQL, Power BI, and Excel.
+
+## mkaTennis
+
+I co-founded mkaTennis, a youth tennis and pickleball nonprofit in Plano. We've raised over $30,000 for local food banks and St. Jude Children's Research Hospital, and we run weekly lessons for underprivileged youth in partnership with ACEing Autism Dallas.
+
+## Outside of that
+
+Basketball, trading cards, cooking, and following financial markets.

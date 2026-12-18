@@ -23,51 +23,93 @@
   {
     "objectID": "now.html",
     "href": "now.html",
-    "title": "This is my now.qmd page title",
+    "title": "Now",
     "section": "",
-    "text": "This is a Quarto website."
+    "text": "Updated December 2026."
   },
   {
-    "objectID": "now.html#this-is-a-header",
-    "href": "now.html#this-is-a-header",
-    "title": "This is my now.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nMy Now page\nMy Project page\nGo back home"
+    "objectID": "now.html#school",
+    "href": "now.html#school",
+    "title": "Now",
+    "section": "School",
+    "text": "School\nFinishing my fall semester at CMC. I’m in Data Visualization this term, which is where the NFL fourth down project on this site came from."
+  },
+  {
+    "objectID": "now.html#tennis",
+    "href": "now.html#tennis",
+    "title": "Now",
+    "section": "Tennis",
+    "text": "Tennis\nIn the middle of our season with the Stags, training and competing while carrying a full course load."
+  },
+  {
+    "objectID": "now.html#work",
+    "href": "now.html#work",
+    "title": "Now",
+    "section": "Work",
+    "text": "Work\nConsulting with Pomona Consulting Group, and recruiting for full-time finance roles for after I graduate in May 2027."
+  },
+  {
+    "objectID": "now.html#side-projects",
+    "href": "now.html#side-projects",
+    "title": "Now",
+    "section": "Side projects",
+    "text": "Side projects\nStill running mkaTennis back home in Plano. Outside of that, following markets, playing basketball, and buying and selling trading cards."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "My Name",
+    "title": "Anirudh Reddy",
     "section": "",
-    "text": "I am a … blah blah"
+    "text": "I’m a senior at Claremont McKenna College studying Economics with a minor in Data Science, and I play varsity tennis for the Stags. Outside of tennis I’m passionate about basketball and trading cards."
   },
   {
     "objectID": "index.html#education",
     "href": "index.html#education",
-    "title": "My Name",
+    "title": "Anirudh Reddy",
     "section": "Education",
-    "text": "Education\nInstitution | City, State B.A in Degree | start - finish"
+    "text": "Education\nClaremont McKenna College | Claremont, CA B.A. in Economics, Minor in Data Science | Expected May 2027\nDIS Copenhagen | Study Abroad"
   },
   {
     "objectID": "index.html#experience",
     "href": "index.html#experience",
-    "title": "My Name",
+    "title": "Anirudh Reddy",
     "section": "Experience",
-    "text": "Experience\nOrganization A | Title | start - finish\nOrganization b | Title | start - finish"
+    "text": "Experience\nAdtran Holdings | Treasury Intern | May 2026 - Aug 2026\nLiberty Latin America | Financial Analysis Intern | May 2025 - Aug 2025\nPomona Consulting Group | Associate Consultant | Jan 2025 - Present\nmkaTennis | Co-Founder | May 2022 - Present"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "This is the about.qmd page title",
+    "title": "About",
     "section": "",
-    "text": "This is a Quarto website."
+    "text": "I’m Anirudh Reddy, a senior at Claremont McKenna College studying Economics with a minor in Data Science. I grew up in Plano, Texas."
   },
   {
-    "objectID": "about.html#this-is-a-header",
-    "href": "about.html#this-is-a-header",
-    "title": "This is the about.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …"
+    "objectID": "about.html#tennis",
+    "href": "about.html#tennis",
+    "title": "About",
+    "section": "Tennis",
+    "text": "Tennis\nI play varsity tennis for the CMC Stags in NCAA Division III. I was ITA Indoor Champion in 2025 and 2026, NCAA Runner-Up in 2024 and 2026, and made the All-Academic Team in 2023 and 2024. I also serve as my team’s elected representative to the Student-Athlete Advisory Committee."
+  },
+  {
+    "objectID": "about.html#work",
+    "href": "about.html#work",
+    "title": "About",
+    "section": "Work",
+    "text": "Work\nMy work sits where finance meets data. I’ve interned in treasury at Adtran Holdings and in financial analysis at Liberty Latin America, and I currently work as an associate consultant with Pomona Consulting Group. Most of what I do involves building reporting and automation in Python, SQL, Power BI, and Excel."
+  },
+  {
+    "objectID": "about.html#mkatennis",
+    "href": "about.html#mkatennis",
+    "title": "About",
+    "section": "mkaTennis",
+    "text": "mkaTennis\nI co-founded mkaTennis, a youth tennis and pickleball nonprofit in Plano. We’ve raised over $30,000 for local food banks and St. Jude Children’s Research Hospital, and we run weekly lessons for underprivileged youth in partnership with ACEing Autism Dallas."
+  },
+  {
+    "objectID": "about.html#outside-of-that",
+    "href": "about.html#outside-of-that",
+    "title": "About",
+    "section": "Outside of that",
+    "text": "Outside of that\nBasketball, trading cards, cooking, and following financial markets."
   },
   {
     "objectID": "pages/project/index.html",

@@ -1,20 +1,23 @@
 ---
-title: "This is my now.qmd page title"
+title: "Now"
 ---
 
-This is a Quarto website.
+Updated December 2026.
 
-## This is a header
+## School
 
-With content ... 
+Finishing my fall semester at CMC. I'm in Data Visualization this term, which is where the NFL fourth down project on this site came from.
 
-### And a sub-header 
+## Tennis
 
-And more content ... 
+In the middle of our season with the Stags, training and competing while carrying a full course load.
 
+## Work
 
-[My Now page](now.qmd)
+Consulting with Pomona Consulting Group, and recruiting for full-time finance roles for after I graduate in May 2027.
 
-[My Project page](pages/project/index.qmd)
+## Side projects
 
-[Go back home](index.qmd)
+Still running mkaTennis back home in Plano. Outside of that, following markets, playing basketball, and buying and selling trading cards.
+
+---

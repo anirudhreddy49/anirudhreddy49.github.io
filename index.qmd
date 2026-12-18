@@ -1,34 +1,35 @@
 ---
-title: "My Name"       # the title of the index page
+title: "Anirudh Reddy"
 about:
-  # template types
-  #template: jolla
   template: trestles
-  #template: broadside
-  # image details
-  image: files/profile-pic.jpg
-  image-width: 20em            # to adjust size
-  image-shape: round           # to make round
-  
+  image: files/profile.jpg
+  image-width: 20em
+  image-shape: round
   links:
-    # add others
     - icon: linkedin
-      href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-    - icon: twitter-x
-      href: https://x.com/CMCnews
-
+      href: https://www.linkedin.com/in/anirudh-reddy-567a252a3
+    - icon: envelope
+      href: mailto:areddy91@students.claremontmckenna.edu
+    - icon: file-earmark-text
+      text: Resume
+      href: files/resume.pdf
 ---
 
-I am a ... blah blah
+I'm a senior at Claremont McKenna College studying Economics with a minor in Data Science, and I play varsity tennis for the Stags. Outside of tennis I'm passionate about basketball and trading cards.
 
 ## Education
 
-Institution | City, State
-B.A in Degree | start - finish
+Claremont McKenna College | Claremont, CA
+B.A. in Economics, Minor in Data Science | Expected May 2027
+
+DIS Copenhagen | Study Abroad
 
 ## Experience
 
-Organization A | Title | start - finish
+Adtran Holdings | Treasury Intern | May 2026 - Aug 2026
 
-Organization b | Title | start - finish
+Liberty Latin America | Financial Analysis Intern | May 2025 - Aug 2025
 
+Pomona Consulting Group | Associate Consultant | Jan 2025 - Present
+
+mkaTennis | Co-Founder | May 2022 - Present
