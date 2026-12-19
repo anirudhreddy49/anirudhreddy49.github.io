@@ -628,4 +628,4 @@ Michal, A. L., & Franconeri, S. L. (2017). I used gray for the earlier seasons a
 
 ## Integrity Disclosure
 
-AI was solely used to provide me with code, and check my grammar. The writing and analysis was done by me, Anirudh Reddy.
+This project was completed without any outside assistance apart from approved AI Usage for code generation.
